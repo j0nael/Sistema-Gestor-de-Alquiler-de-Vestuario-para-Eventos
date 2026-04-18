@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GestorVestuario.Application.DTO
+{
+    public class CategoriaDTO
+    {
+        public int Id { get; set; }
+        public string Nombre { get; set; }
+
+        public List<VestuarioDto> Vestuarios { get; set; } = new();
+    
+        public CategoriaDTO() { }
+
+        public CategoriaDTO(string nombre)
+        {
+            Nombre = nombre;
+        }
+    }
+}
