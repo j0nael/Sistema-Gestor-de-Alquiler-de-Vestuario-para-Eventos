@@ -1,8 +1,9 @@
 ﻿using GestorVestuario.Application.DTO;
-using GestorVestuario.Infrastructure;
 using GestorVestuario.Infrastructure.Model;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using FluentValidation.AspNetCore;
+using FluentValidation;
 
 namespace GestorVestuario.API.Controllers
 {
@@ -18,6 +19,7 @@ namespace GestorVestuario.API.Controllers
         }
 
         [HttpGet]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> GetAll()
         {
             var data = await _context.Alquileres

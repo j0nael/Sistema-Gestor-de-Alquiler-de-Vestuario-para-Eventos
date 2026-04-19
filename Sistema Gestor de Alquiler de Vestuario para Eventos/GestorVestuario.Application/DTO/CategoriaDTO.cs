@@ -11,13 +11,6 @@ namespace GestorVestuario.Application.DTO
         public int Id { get; set; }
         public string Nombre { get; set; }
 
-        public List<VestuarioDto> Vestuarios { get; set; } = new();
-    
-        public CategoriaDTO() { }
-
-        public CategoriaDTO(string nombre)
-        {
-            Nombre = nombre;
-        }
+     
     }
 }

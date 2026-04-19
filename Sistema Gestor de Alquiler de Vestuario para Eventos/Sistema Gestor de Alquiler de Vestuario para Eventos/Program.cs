@@ -4,10 +4,8 @@ using GestorVestuario.Application.Contracts;
 using GestorVestuario.Application.Services;
 using GestorVestuario.Application.Servicios;
 using GestorVestuario.Application.Validation;
-using GestorVestuario.Infrastructure;
 using GestorVestuario.Infrastructure.Interfaces;
 using GestorVestuario.Infrastructure.REPOSITORIOS;
-using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 
 
@@ -27,6 +25,10 @@ builder.Services.AddSwaggerGen();
 // 📦 FLUENT VALIDATION
 
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+builder.Services.AddValidatorsFromAssemblyContaining<ValidationCliente>();
+builder.Services.AddValidatorsFromAssemblyContaining<ValidationCategoria>();
+builder.Services.AddValidatorsFromAssemblyContaining<ValidationVestuario>();
+builder.Services.AddValidatorsFromAssemblyContaining<ValidationAlquiler>();
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddFluentValidationClientsideAdapters();
 

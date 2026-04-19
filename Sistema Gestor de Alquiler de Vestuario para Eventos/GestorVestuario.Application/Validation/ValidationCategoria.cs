@@ -1,9 +1,10 @@
 ﻿using FluentValidation;
 using GestorVestuario.Infrastructure.Model;
+using GestorVestuario.Application.DTO;
 
 namespace GestorVestuario.Application.Validation
 {
-    public class ValidationCategoria : AbstractValidator<CategoriaModel>
+    public class ValidationCategoria : AbstractValidator<CategoriaDTO>
     {
         private readonly AppDbContext _context;
 
@@ -12,15 +13,10 @@ namespace GestorVestuario.Application.Validation
             _context = context;
 
             RuleFor(c => c.Nombre)
-                .NotEmpty().WithMessage("El nombre es obligatorio.")
-                .MaximumLength(100);
-
-            RuleFor(c => c.Nombre)
-                .MustAsync(async (nombre, cancel) =>
-                {
-                    return !_context.Categorias.Any(x => x.Nombre == nombre);
-                })
-                .WithMessage("La categoría ya existe.");
+      .NotEmpty().WithMessage("El nombre es obligatorio.")
+      .MaximumLength(100).WithMessage("Máximo 100 caracteres.")
+      .Must(nombre => !_context.Categorias.Any(x => x.Nombre == nombre))
+      .WithMessage("La categoría ya existe.");
         }
     }
 }

@@ -14,17 +14,7 @@ public class VestuarioDto
     public decimal Precio { get; set; }
     public int CategoriaId { get; set; }
 
-    public VestuarioDto() { }
-
-        public VestuarioDto(string nombre, string talla, bool disponible, 
-            decimal precio, int categoriaId)
-    {
-        Nombre = nombre;
-        Talla = talla;
-        Disponible = disponible;
-        Precio = precio;
-        CategoriaId = categoriaId;
-        }
+   
     }
 }
 

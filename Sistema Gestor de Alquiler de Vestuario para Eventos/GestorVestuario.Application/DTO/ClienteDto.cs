@@ -12,12 +12,6 @@ namespace GestorVestuario.Application.DTO
     public string Nombre { get; set; }
     public string Cedula { get; set; }
 
-        public ClienteDto() { }
-
-        public ClienteDto(string nombre, string cedula)
-        {
-            Nombre = nombre;
-            Cedula = cedula;
-        }
+     
     }
     }

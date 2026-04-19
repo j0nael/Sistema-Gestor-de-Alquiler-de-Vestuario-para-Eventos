@@ -22,11 +22,11 @@ namespace GestorVestuario.Application.Validation
                 .Length(11).WithMessage("Debe tener 11 caracteres.");
 
             RuleFor(c => c.Cedula)
-                .MustAsync(async (cedula, cancel) =>
-                {
-                    return !await _context.Clientes.AnyAsync(x => x.Cedula == cedula);
-                })
-                .WithMessage("La cédula ya existe.");
+    .Must(cedula =>
+    {
+        return !_context.Clientes.Any(x => x.Cedula == cedula);
+    })
+    .WithMessage("La cédula ya existe.");
         }
     }
 }
